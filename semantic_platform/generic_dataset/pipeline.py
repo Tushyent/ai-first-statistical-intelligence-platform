@@ -24,6 +24,7 @@ MAX_ROWS = 10_000
 MAX_COLUMNS = 100
 MAX_CELL_CHARS = 2_000
 MAX_UNIQUE_VALUES_PER_COLUMN = 500
+MAX_RELATIONSHIP_FIELDS = 12
 ALLOWED_EXTENSIONS = {".csv", ".json", ".xlsx"}
 
 
@@ -243,7 +244,7 @@ class DatasetPipeline:
                 ))
         # Heuristic associations between fields that co-occur in records. Mark
         # them inferred and unverified; they never become causal edges.
-        relation_columns = entity_columns[:12]
+        relation_columns = entity_columns[:MAX_RELATIONSHIP_FIELDS]
         for index, left in enumerate(relation_columns):
             for right in relation_columns[index + 1:]:
                 pairs = {(str(row.get(left)), str(row.get(right))) for row in rows

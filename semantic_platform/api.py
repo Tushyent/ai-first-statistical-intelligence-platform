@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +25,7 @@ logger = logging.getLogger(__name__)
 registry = ToolRegistry(ROOT)
 agent = GraphTraversalAgent(registry)
 generic_pipeline = DatasetPipeline(ROOT)
+_UPLOAD_CALLS: dict[str, list[float]] = {}
 
 app = FastAPI(title="AI-First Statistical Intelligence Platform API", version="0.2.0", description="CPI benchmark workspace and domain-neutral tabular semantic pipeline")
 allowed_origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if x.strip()]
@@ -133,8 +135,19 @@ async def ingest_dataset(file: UploadFile = File(...), dataset_name: str | None 
     """Create an isolated, review-required semantic candidate for a tabular upload."""
     filename = Path(file.filename or "upload.csv").name
     try:
+        # Best-effort per-process upload cap for the unauthenticated review demo.
+        # A production deployment should enforce a shared proxy-level rate limit.
+        caller = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        active = [stamp for stamp in _UPLOAD_CALLS.get(caller, []) if now - stamp < 60]
+        if len(active) >= 5:
+            raise HTTPException(status_code=429, detail="Upload limit reached. Try again in a minute.")
+        active.append(now)
+        _UPLOAD_CALLS[caller] = active
         payload = await file.read(8 * 1024 * 1024 + 1)
         return generic_pipeline.process(filename, payload, dataset_name)
+    except HTTPException:
+        raise
     except DatasetValidationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
