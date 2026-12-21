@@ -1,0 +1,17 @@
+{
+  "fixture_id": "mospi-cpi-assignment-2026-12-03",
+  "source_kind": "assignment_benchmark_fixture",
+  "source_name": "SSN Internship AI Platform assignment brief",
+  "source_file": "../../SSN_Intership_AI_Platform.pdf",
+  "source_page": 3,
+  "as_of": "2026-12-03",
+  "base_year": 2024,
+  "unit": "index points (2024=100)",
+  "note": "Historical values transcribed from the formal assignment. These rows are not a live API response.",
+  "observations": [
+    {"id":"bench-cpi-general-all-india-combined-2026-10","geography":"All India","state":null,"sector":"Combined","category":"CPI (General)","period":"2026-10","index_value":110.05,"inflation_percent":6.09,"release_status":"provisional"},
+    {"id":"bench-cpi-general-all-india-combined-2026-09","geography":"All India","state":null,"sector":"Combined","category":"CPI (General)","period":"2026-09","index_value":109.49,"inflation_percent":5.54,"release_status":"final"},
+    {"id":"bench-food-beverages-all-india-combined-2026-10","geography":"All India","state":null,"sector":"Combined","category":"Food and beverages","period":"2026-10","index_value":112.78,"inflation_percent":8.51,"release_status":"provisional"},
+    {"id":"bench-cpi-general-tamil-nadu-combined-2026-10","geography":"Tamil Nadu","state":"Tamil Nadu","sector":"Combined","category":"CPI (General)","period":"2026-10","index_value":111.01,"inflation_percent":7.29,"release_status":"provisional"}
+  ]
+}

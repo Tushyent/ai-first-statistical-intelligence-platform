@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ai-first-statistical-intelligence
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENABLE_ONTOLOGY_PUBLISH
+        value: "false"
+      - key: INTELLIGENCE_MODEL_PROVIDER
+        value: deterministic
+      - key: LOG_LEVEL
+        value: INFO

@@ -1,0 +1,2 @@
+"""CPI semantic layer prototype."""
+

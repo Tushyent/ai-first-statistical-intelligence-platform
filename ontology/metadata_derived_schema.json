@@ -1,0 +1,187 @@
+{
+  "Concept": {
+    "$defs": {
+      "Origin": {
+        "enum": [
+          "metadata_derived",
+          "manual_domain",
+          "approved_proposal"
+        ],
+        "title": "Origin",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "name": {
+        "minLength": 1,
+        "title": "Name",
+        "type": "string"
+      },
+      "definition": {
+        "minLength": 1,
+        "title": "Definition",
+        "type": "string"
+      },
+      "concept_type": {
+        "minLength": 1,
+        "title": "Concept Type",
+        "type": "string"
+      },
+      "origin": {
+        "$ref": "#/$defs/Origin"
+      },
+      "source_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Source Refs",
+        "type": "array"
+      },
+      "mappings": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Mappings",
+        "type": "object"
+      },
+      "parent_ids": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Parent Ids",
+        "type": "array"
+      },
+      "synonyms": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Synonyms",
+        "type": "array"
+      },
+      "validation_status": {
+        "default": "validated",
+        "title": "Validation Status",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "definition",
+      "concept_type",
+      "origin"
+    ],
+    "title": "Concept",
+    "type": "object"
+  },
+  "Relationship": {
+    "$defs": {
+      "RelationshipType": {
+        "enum": [
+          "part_of",
+          "classified_by",
+          "located_in",
+          "observed_for_period",
+          "has_measure",
+          "statistical_association",
+          "causal_hypothesis",
+          "causal_effect_estimate"
+        ],
+        "title": "RelationshipType",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "source_id": {
+        "title": "Source Id",
+        "type": "string"
+      },
+      "target_id": {
+        "title": "Target Id",
+        "type": "string"
+      },
+      "relationship_type": {
+        "$ref": "#/$defs/RelationshipType"
+      },
+      "description": {
+        "title": "Description",
+        "type": "string"
+      },
+      "classification": {
+        "title": "Classification",
+        "type": "string"
+      },
+      "evidence_refs": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "evidence_grade": {
+        "title": "Evidence Grade",
+        "type": "string"
+      },
+      "confidence": {
+        "anyOf": [
+          {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Confidence"
+      },
+      "observed_or_inferred": {
+        "title": "Observed Or Inferred",
+        "type": "string"
+      },
+      "validation_status": {
+        "default": "validated",
+        "title": "Validation Status",
+        "type": "string"
+      },
+      "method": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Method"
+      }
+    },
+    "required": [
+      "id",
+      "source_id",
+      "target_id",
+      "relationship_type",
+      "description",
+      "classification",
+      "evidence_refs",
+      "evidence_grade",
+      "observed_or_inferred"
+    ],
+    "title": "Relationship",
+    "type": "object"
+  }
+}

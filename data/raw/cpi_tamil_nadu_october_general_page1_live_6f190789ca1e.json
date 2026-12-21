@@ -1,0 +1,34 @@
+{
+  "retrieved_at": "2026-12-07T03:54:51.490352+00:00",
+  "request_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&limit=100&year=2026&month_code=10&state_code=31&sector_code=3&division_code=0&page=1",
+  "http_status": 200,
+  "response": {
+    "data": [
+      {
+        "base_year": "2024",
+        "series": "Current",
+        "year": "2026",
+        "month": "October",
+        "state": "Tamil Nadu",
+        "sector": "Combined",
+        "division": "CPI (General)",
+        "group": null,
+        "class": null,
+        "sub_class": null,
+        "item": null,
+        "code": null,
+        "index": "111.01",
+        "inflation": "7.29",
+        "imputation": null
+      }
+    ],
+    "meta_data": {
+      "page": 1,
+      "totalRecords": 1,
+      "totalPages": 1,
+      "recordPerPage": 100
+    },
+    "msg": "Data fetched successfully",
+    "statusCode": true
+  }
+}

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+# Frontend
+web-ui/node_modules/
+web-ui/dist/
+# Runtime uploads and generated dataset graphs
+data/datasets/
+# Logs and local locks
+*.log
+ontology/.publish.lock
+
+# Exclude non-runtime project material from the deploy repo
+app.py
+.streamlit/
+reports/
+docs/
+diagrams/
+deliverables/
+research/
+scripts/
+tests/
+skills/
+README.md
+WEB_DEMO_README.md
+ARCHITECTURE_DECISIONS.md
+ASSIGNMENT_REQUIREMENTS.md
+EXISTING_SOLUTIONS.md
+PHASE1_LIVE_VERIFICATION_ADDENDUM.md
+RISK_REGISTER.md
+TECH_STACK_DECISIONS.md
+VERSION_COMPARISON.md
+requirements-lock.txt
+data/archive/
