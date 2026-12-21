@@ -165,7 +165,8 @@ class DatasetPipeline:
     def __init__(self, root: Path):
         self.root = root
 
-    def process(self, filename: str, payload: bytes, dataset_name: str | None = None) -> dict[str, Any]:
+    def process(self, filename: str, payload: bytes, dataset_name: str | None = None,
+                *, temporary: bool = False) -> dict[str, Any]:
         rows = _parse_records(filename, payload)
         columns = list(rows[0])
         if any(set(row) - set(columns) for row in rows):
@@ -222,6 +223,13 @@ class DatasetPipeline:
             ))
             if role in {"categorical_dimension", "attribute"} and len(unique) <= 200 and len(unique) > 1:
                 entity_columns.append(column)
+        # Preserve a normalized, row-level observation model. This allows
+        # later dataset-specific query adapters to aggregate measures without
+        # treating a field's presence in a schema as a relationship fact.
+        normalized_rows = [
+            {column: _safe_value(row.get(column)) for column in columns}
+            for row in rows
+        ]
         # Emit value nodes for small categorical dimensions. This is intentionally
         # capped to stop high-cardinality IDs (e.g. transaction IDs) exploding graphs.
         for column in entity_columns:
@@ -265,25 +273,64 @@ class DatasetPipeline:
         if errors:
             raise DatasetValidationError("Generated semantic candidate failed validation: " + "; ".join(errors[:8]))
         graph = build_graph(concepts, relationships)
-        output_dir = self.root / "data" / "datasets" / dataset_id.rsplit(":", 1)[-1]
-        output_dir.mkdir(parents=True, exist_ok=True)
-        graph_path = output_dir / "knowledge_graph.json"
-        export_graph(graph, graph_path)
+        if temporary:
+            # Public review uploads are deliberately in-memory only; no files
+            # are written to the ephemeral Render filesystem.
+            output_dir = None
+            graph_path = None
+            graph_export = "temporary://in-memory"
+        else:
+            output_dir = self.root / "data" / "datasets" / dataset_id.rsplit(":", 1)[-1]
+            output_dir.mkdir(parents=True, exist_ok=True)
+            graph_path = output_dir / "knowledge_graph.json"
+            graph_export = str(graph_path.relative_to(self.root)).replace("\\", "/")
+            export_graph(graph, graph_path)
+        # Export exact edge-specific paths and their evidence for the public
+        # reviewer workflow. Inferred edges remain explicitly marked.
+        candidate_pairs = []
+        for left in range(min(len(entity_columns), 12)):
+            for right in range(left + 1, min(len(entity_columns), 12)):
+                candidate_pairs.append((entity_columns[left], entity_columns[right]))
+        traversals = []
+        for left, right in candidate_pairs[:20]:
+            source_id, target_id = column_concepts[left].id, column_concepts[right].id
+            node_paths = nx.all_simple_paths(graph, source_id, target_id, cutoff=2)
+            found = []
+            for node_path in node_paths:
+                for source_node, target_node in zip(node_path, node_path[1:]):
+                    for edge_key, edge_data in graph.get_edge_data(source_node, target_node, default={}).items():
+                        found.append({"id": str(edge_key), "source": source_node, "target": target_node,
+                                      "relationship_type": edge_data["relationship_type"],
+                                      "classification": edge_data["classification"],
+                                      "evidence_refs": edge_data["evidence_refs"],
+                                      "evidence_grade": edge_data["evidence_grade"],
+                                      "observed_or_inferred": edge_data["observed_or_inferred"],
+                                      "validation_status": edge_data["validation_status"]})
+                if found:
+                    break
+            if found:
+                traversals.append({"source": source_id, "target": target_id, "edges": found})
         serialised = {
             "dataset_id": dataset_id, "name": dataset_label, "source_file": Path(filename).name,
             "created_at": now, "sha256": digest, "row_count": len(rows), "column_count": len(columns),
             "profile": profile,
+            "normalized_data_model": {"row_count": len(normalized_rows), "columns": columns,
+                                       "sample_rows": normalized_rows[:10],
+                                       "records_sha256": hashlib.sha256(json.dumps(normalized_rows, sort_keys=True, ensure_ascii=False).encode()).hexdigest()},
             "ontology": {"version": "candidate-0.1", "status": "candidate_requires_review",
                          "concepts": [x.model_dump(mode="json") for x in concepts],
                          "relationships": [x.model_dump(mode="json") for x in relationships],
                          "evidence": [x.model_dump(mode="json") for x in evidence]},
             "graph": {"nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(),
-                      "path": str(graph_path.relative_to(self.root)).replace("\\", "/")},
+                      "path": graph_export},
+            "traversal_evidence": traversals,
             "limits": ["Column roles and semantic labels are heuristic candidates; review them.",
                        "Field co-occurrence is inferred, not a verified business relationship.",
                        "No causal relationship is generated from co-occurrence.",
                        "High-cardinality categorical fields are retained as fields but not expanded into value nodes."],
         }
-        (output_dir / "dataset_profile.json").write_text(json.dumps(serialised, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not temporary:
+            profile_path = output_dir / "dataset_profile.json"
+            profile_path.write_text(json.dumps(serialised, ensure_ascii=False, indent=2), encoding="utf-8")
         return serialised
 

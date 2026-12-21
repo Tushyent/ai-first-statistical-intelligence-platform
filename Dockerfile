@@ -16,6 +16,21 @@ COPY ontology/cpi_ontology.json ./ontology/cpi_ontology.json
 COPY data/metadata ./data/metadata
 COPY data/processed ./data/processed
 COPY data/fixtures ./data/fixtures
+COPY data/raw/cpi_api_page_1_5e372c14c26a.json ./data/raw/cpi_api_page_1_5e372c14c26a.json
+COPY data/raw/cpi_api_page_2_99703813260c.json ./data/raw/cpi_api_page_2_99703813260c.json
+COPY data/raw/cpi_api_page_3_78d8c57cebd1.json ./data/raw/cpi_api_page_3_78d8c57cebd1.json
+COPY data/raw/cpi_api_page_4_3e8297f69ad1.json ./data/raw/cpi_api_page_4_3e8297f69ad1.json
+COPY data/raw/cpi_api_page_5_e7256e540d3b.json ./data/raw/cpi_api_page_5_e7256e540d3b.json
+COPY data/raw/cpi_api_page_6_d8d3bcae4620.json ./data/raw/cpi_api_page_6_d8d3bcae4620.json
+COPY data/raw/cpi_api_page_7_cbaf55401d21.json ./data/raw/cpi_api_page_7_cbaf55401d21.json
+COPY data/raw/cpi_api_page_1_ea5954d50266.json ./data/raw/cpi_api_page_1_ea5954d50266.json
+COPY data/raw/cpi_api_page_2_b52d41743a96.json ./data/raw/cpi_api_page_2_b52d41743a96.json
+COPY data/raw/cpi_api_page_3_f5e99c753a2f.json ./data/raw/cpi_api_page_3_f5e99c753a2f.json
+COPY data/raw/cpi_api_page_4_11a7dc196767.json ./data/raw/cpi_api_page_4_11a7dc196767.json
+COPY data/raw/cpi_api_page_5_22a2afe91fa5.json ./data/raw/cpi_api_page_5_22a2afe91fa5.json
+COPY data/raw/cpi_api_page_6_1409b51a1e49.json ./data/raw/cpi_api_page_6_1409b51a1e49.json
+COPY data/raw/cpi_api_page_7_d38d095a280b.json ./data/raw/cpi_api_page_7_d38d095a280b.json
+COPY data/archive/cpi_division_comparison_2026_sep_oct_legacy_20261207.json ./data/archive/cpi_division_comparison_2026_sep_oct_legacy_20261207.json
 COPY web-ui/package.json ./web-ui/package.json
 COPY --from=web-build /build/web-ui/dist ./web-ui/dist
 EXPOSE 10000

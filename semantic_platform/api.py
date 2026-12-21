@@ -26,6 +26,7 @@ registry = ToolRegistry(ROOT)
 agent = GraphTraversalAgent(registry)
 generic_pipeline = DatasetPipeline(ROOT)
 _UPLOAD_CALLS: dict[str, list[float]] = {}
+MAX_MULTIPART_REQUEST_BYTES = 8 * 1024 * 1024 + 64 * 1024
 
 app = FastAPI(title="AI-First Statistical Intelligence Platform API", version="0.2.0", description="CPI benchmark workspace and domain-neutral tabular semantic pipeline")
 allowed_origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if x.strip()]
@@ -35,6 +36,18 @@ app.add_middleware(CORSMiddleware, allow_origins=allowed_origins, allow_credenti
 @app.middleware("http")
 async def public_demo_guard(request: Request, call_next):
     """Keep the public review demo read-only for canonical ontology governance."""
+    if request.url.path == "/api/datasets/ingest":
+        content_length = request.headers.get("content-length")
+        if content_length:
+            try:
+                if int(content_length) > MAX_MULTIPART_REQUEST_BYTES:
+                    return JSONResponse(status_code=413, content={"detail": "Multipart upload exceeds the request-size limit."})
+            except ValueError:
+                return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header."})
+        elif request.method == "POST":
+            # Without a declared size we cannot safely accept an anonymous
+            # multipart upload on the constrained public demo.
+            return JSONResponse(status_code=411, content={"detail": "Content-Length is required for dataset uploads."})
     if request.url.path == "/api/proposals/publish" and not PUBLISH_ENABLED and request.client and request.client.host not in {"127.0.0.1", "::1", "testclient"}:
         return JSONResponse(status_code=403, content={"detail": "Ontology publication is disabled on this public deployment."})
     return await call_next(request)
@@ -131,7 +144,7 @@ def health() -> dict[str, Any]:
 
 
 @app.post("/api/datasets/ingest")
-async def ingest_dataset(file: UploadFile = File(...), dataset_name: str | None = Form(default=None)) -> dict[str, Any]:
+async def ingest_dataset(request: Request, file: UploadFile = File(...), dataset_name: str | None = Form(default=None)) -> dict[str, Any]:
     """Create an isolated, review-required semantic candidate for a tabular upload."""
     filename = Path(file.filename or "upload.csv").name
     try:
@@ -145,7 +158,9 @@ async def ingest_dataset(file: UploadFile = File(...), dataset_name: str | None 
         active.append(now)
         _UPLOAD_CALLS[caller] = active
         payload = await file.read(8 * 1024 * 1024 + 1)
-        return generic_pipeline.process(filename, payload, dataset_name)
+        if len(payload) > 8 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="Dataset exceeds the 8 MiB upload limit.")
+        return generic_pipeline.process(filename, payload, dataset_name, temporary=True)
     except HTTPException:
         raise
     except DatasetValidationError as exc:
@@ -153,11 +168,13 @@ async def ingest_dataset(file: UploadFile = File(...), dataset_name: str | None 
     except Exception as exc:
         logger.exception("Generic dataset ingestion failed")
         raise HTTPException(status_code=500, detail="Dataset processing failed; inspect server logs for the correlation details.") from exc
+    finally:
+        await file.close()
 
 
 @app.get("/api/datasets/{dataset_key}")
 def read_dataset(dataset_key: str) -> dict[str, Any]:
-    """Read an already generated, isolated dataset profile by its digest key."""
+    """Read an already generated local profile; public temporary uploads are not retained."""
     if not dataset_key.isalnum() or len(dataset_key) != 12:
         raise HTTPException(status_code=404, detail="Dataset not found")
     path = ROOT / "data" / "datasets" / dataset_key / "dataset_profile.json"

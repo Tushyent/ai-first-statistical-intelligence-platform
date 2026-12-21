@@ -15,4 +15,6 @@ tests
 deliverables
 diagrams
 research
-archive
+data/archive
+!data/archive/
+!data/archive/cpi_division_comparison_2026_sep_oct_legacy_20261207.json
