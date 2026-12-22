@@ -16,6 +16,9 @@ COPY ontology/cpi_ontology.json ./ontology/cpi_ontology.json
 COPY data/metadata ./data/metadata
 COPY data/processed ./data/processed
 COPY data/fixtures ./data/fixtures
+# The pinned September/October comparison validates every preserved raw page
+# against source_manifest.json. Include the exact 14 pages referenced by that
+# comparison; without them the public comparison and G08 evaluation fail.
 COPY data/raw/cpi_api_page_1_5e372c14c26a.json ./data/raw/cpi_api_page_1_5e372c14c26a.json
 COPY data/raw/cpi_api_page_2_99703813260c.json ./data/raw/cpi_api_page_2_99703813260c.json
 COPY data/raw/cpi_api_page_3_78d8c57cebd1.json ./data/raw/cpi_api_page_3_78d8c57cebd1.json

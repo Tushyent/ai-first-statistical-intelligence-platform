@@ -1,0 +1,884 @@
+{
+  "dataset": "MoSPI CPI All India / Combined division aggregate comparison",
+  "base_year": 2024,
+  "series": "Current",
+  "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+  "period_from": {
+    "year": 2026,
+    "month": "September",
+    "month_code": "9"
+  },
+  "period_to": {
+    "year": 2026,
+    "month": "October",
+    "month_code": "10"
+  },
+  "filters_resolved_from_metadata": {
+    "series": "Current",
+    "year": "2026",
+    "state_code": "1",
+    "sector_code": "3",
+    "limit": 100
+  },
+  "page_size": 100,
+  "page_counts": {
+    "September": 7,
+    "October": 7
+  },
+  "division_count": 13,
+  "observations": {
+    "September": {
+      "CPI (General)": {
+        "id": "cpi:2024:2026:September:All India:Combined:CPI (General):None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "CPI (General)",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 109.49,
+        "inflation": 5.54,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "d8dfc02bad486ec9ff9224b2b023666758262fd80dabe5d52765d52d8e8a4952"
+      },
+      "Food and beverages": {
+        "id": "cpi:2024:2026:September:All India:Combined:Food and beverages:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Food and beverages",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 111.77,
+        "inflation": 7.36,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "274fb56b8624486bd9b5509a7ad1bf1c1f349d2b2de270a21e5f52c121a7ffe6"
+      },
+      "Paan, tobacco and intoxicants": {
+        "id": "cpi:2024:2026:September:All India:Combined:Paan, tobacco and intoxicants:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Paan, tobacco and intoxicants",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 108.72,
+        "inflation": 4.8,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "b5c40a0520eb795347f409316fe0cc8d667b5ca6bc9a5492eae380cb84eb5311"
+      },
+      "Clothing and footwear": {
+        "id": "cpi:2024:2026:September:All India:Combined:Clothing and footwear:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Clothing and footwear",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 109.63,
+        "inflation": 3.93,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "09214555af0957f54cb022a62ce98c859edbfb255a84707d09bd5812047d6c69"
+      },
+      "Housing, water, electricity, gas and other fuels": {
+        "id": "cpi:2024:2026:September:All India:Combined:Housing, water, electricity, gas and other fuels:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Housing, water, electricity, gas and other fuels",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 104.41,
+        "inflation": 2.74,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "3c330d93cc88e091062d6cba74a18bf49b307b672ffd79b5d9bf8a61146c080c"
+      },
+      "Furnishings, household equipment and routine household maintenance": {
+        "id": "cpi:2024:2026:September:All India:Combined:Furnishings, household equipment and routine household maintenance:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Furnishings, household equipment and routine household maintenance",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.14,
+        "inflation": 3.11,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "c0d731c7e4ad0ce22e477772c834f6aee5a64fb6c7579700fc8455d34436cd1a"
+      },
+      "Health": {
+        "id": "cpi:2024:2026:September:All India:Combined:Health:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Health",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 105.3,
+        "inflation": 1.4,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "7c7b8bac09135d48cca3460b3e6ec3a2a2d78c516848befc584e4cb89abbbb0c"
+      },
+      "Transport": {
+        "id": "cpi:2024:2026:September:All India:Combined:Transport:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Transport",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.12,
+        "inflation": 5.01,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "7e3824302e9b603431fa0f21f8057af9b737cc5e7039605e5d22b5fdf66716dc"
+      },
+      "Information and communication": {
+        "id": "cpi:2024:2026:September:All India:Combined:Information and communication:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Information and communication",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.06,
+        "inflation": 2.44,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "b0589511464bd5338b1a96385278e49a7c6d045f2200fa029eb38b3d1980a874"
+      },
+      "Recreation, sport and culture": {
+        "id": "cpi:2024:2026:September:All India:Combined:Recreation, sport and culture:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Recreation, sport and culture",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 105.5,
+        "inflation": 2.15,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "a31d74b54b0581cc490f9bdc7018c06359462ba76bdcaab5aa2a8a9f3fd9e2ef"
+      },
+      "Education services": {
+        "id": "cpi:2024:2026:September:All India:Combined:Education services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Education services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 109.06,
+        "inflation": 3.94,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "a06383f43aa5dcb0250524818b931ec19ddd1c58a83b10e2cb0905912165bf05"
+      },
+      "Restaurants and accommodation services": {
+        "id": "cpi:2024:2026:September:All India:Combined:Restaurants and accommodation services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Restaurants and accommodation services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 114.79,
+        "inflation": 9.36,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "8d0c5183678861232dc94ade27320e4fb7240f7f15d6e51343988c2f69b5e544"
+      },
+      "Personal care, social protection and miscellaneous goods and services": {
+        "id": "cpi:2024:2026:September:All India:Combined:Personal care, social protection and miscellaneous goods and services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Personal care, social protection and miscellaneous goods and services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 125.35,
+        "inflation": 13.75,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "3b4e3f548b9c1c840f9b40bf0bf751ba43a839fff626b7d9ebc328c4dc657a41"
+      }
+    },
+    "October": {
+      "CPI (General)": {
+        "id": "cpi:2024:2026:October:All India:Combined:CPI (General):None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "CPI (General)",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 110.05,
+        "inflation": 6.09,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "757f04be6be3317ec4d0d07c48dc2c6c2ef1c78180ba96dd0db017c38a11501c"
+      },
+      "Food and beverages": {
+        "id": "cpi:2024:2026:October:All India:Combined:Food and beverages:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Food and beverages",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 112.78,
+        "inflation": 8.51,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "2d071a4101b453c31ae77eacc3b4abc98c749f7a9432b520201ad3470aa16311"
+      },
+      "Paan, tobacco and intoxicants": {
+        "id": "cpi:2024:2026:October:All India:Combined:Paan, tobacco and intoxicants:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Paan, tobacco and intoxicants",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 108.95,
+        "inflation": 4.93,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "e3ce7c480b8a47abc9d21b1f9e402fbf31861fc3adc910239a191ea7e77a35d5"
+      },
+      "Clothing and footwear": {
+        "id": "cpi:2024:2026:October:All India:Combined:Clothing and footwear:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Clothing and footwear",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 110.52,
+        "inflation": 4.96,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "cbd1df69efe997968eed40aa2146103ced8dade4f0b22bd0a7006a267eb2b19d"
+      },
+      "Housing, water, electricity, gas and other fuels": {
+        "id": "cpi:2024:2026:October:All India:Combined:Housing, water, electricity, gas and other fuels:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Housing, water, electricity, gas and other fuels",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 104.67,
+        "inflation": 2.9,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "c1c7c76dcabd64fec873215838c6c212fd70a4cc1bb59614ff338baac32aef30"
+      },
+      "Furnishings, household equipment and routine household maintenance": {
+        "id": "cpi:2024:2026:October:All India:Combined:Furnishings, household equipment and routine household maintenance:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Furnishings, household equipment and routine household maintenance",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.72,
+        "inflation": 3.94,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "44589679f10e0e3c8f12f37d487b4ea3ecd1e2d4bdd3d9e063b7a9453842762d"
+      },
+      "Health": {
+        "id": "cpi:2024:2026:October:All India:Combined:Health:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Health",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 105.67,
+        "inflation": 2.05,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "0511e955d99fe4343ceba4537b8960bde7630ff4737f6347959a29d424345a23"
+      },
+      "Transport": {
+        "id": "cpi:2024:2026:October:All India:Combined:Transport:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Transport",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.31,
+        "inflation": 5.84,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "131439067de9b4e45330f1349c84fc32a6ff816851f35dd1f62407c40493f6e2"
+      },
+      "Information and communication": {
+        "id": "cpi:2024:2026:October:All India:Combined:Information and communication:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Information and communication",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 106.53,
+        "inflation": 3.16,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "2cf7d74044db56b8cf9786a30cd3cf10c61563b2737f75e7bff6b48a52de134b"
+      },
+      "Recreation, sport and culture": {
+        "id": "cpi:2024:2026:October:All India:Combined:Recreation, sport and culture:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Recreation, sport and culture",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 105.93,
+        "inflation": 2.52,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "18cf026272a5621e044be9480986f3acab248b85a20341091b2bebc815a69ff3"
+      },
+      "Education services": {
+        "id": "cpi:2024:2026:October:All India:Combined:Education services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Education services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 109.19,
+        "inflation": 4.02,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "5e30f21c9f8cc755501317889aee22da375b19d10e9996f247b9197594d2f101"
+      },
+      "Restaurants and accommodation services": {
+        "id": "cpi:2024:2026:October:All India:Combined:Restaurants and accommodation services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Restaurants and accommodation services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 115.68,
+        "inflation": 10.06,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "4eb8670b4fb74867104b47424e40137cfef96b2a0acdca2b7b5b1ae7bc812600"
+      },
+      "Personal care, social protection and miscellaneous goods and services": {
+        "id": "cpi:2024:2026:October:All India:Combined:Personal care, social protection and miscellaneous goods and services:None:None:None:None",
+        "base_year": "2024",
+        "series": "Current",
+        "year": 2026,
+        "month": "October",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Personal care, social protection and miscellaneous goods and services",
+        "group": null,
+        "class_name": null,
+        "sub_class": null,
+        "item": null,
+        "index": 124.5,
+        "inflation": 10.14,
+        "release_status": "unknown",
+        "source_kind": "live_api_snapshot",
+        "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData",
+        "retrieved_at": "2026-12-07T04:04:53.350152+00:00",
+        "source_record_sha256": "ef48ad6ff190170c82c924817298b735572a4ad26557b78edd0a51968d0d4c75"
+      }
+    }
+  },
+  "changes": [
+    {
+      "division": "CPI (General)",
+      "september": {
+        "index": 109.49,
+        "inflation": 5.54,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:CPI (General):None:None:None:None",
+        "source_record_sha256": "d8dfc02bad486ec9ff9224b2b023666758262fd80dabe5d52765d52d8e8a4952"
+      },
+      "october": {
+        "index": 110.05,
+        "inflation": 6.09,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:CPI (General):None:None:None:None",
+        "source_record_sha256": "757f04be6be3317ec4d0d07c48dc2c6c2ef1c78180ba96dd0db017c38a11501c"
+      },
+      "index_change_points": 0.56,
+      "inflation_change_percentage_points": 0.55
+    },
+    {
+      "division": "Clothing and footwear",
+      "september": {
+        "index": 109.63,
+        "inflation": 3.93,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Clothing and footwear:None:None:None:None",
+        "source_record_sha256": "09214555af0957f54cb022a62ce98c859edbfb255a84707d09bd5812047d6c69"
+      },
+      "october": {
+        "index": 110.52,
+        "inflation": 4.96,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Clothing and footwear:None:None:None:None",
+        "source_record_sha256": "cbd1df69efe997968eed40aa2146103ced8dade4f0b22bd0a7006a267eb2b19d"
+      },
+      "index_change_points": 0.89,
+      "inflation_change_percentage_points": 1.03
+    },
+    {
+      "division": "Education services",
+      "september": {
+        "index": 109.06,
+        "inflation": 3.94,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Education services:None:None:None:None",
+        "source_record_sha256": "a06383f43aa5dcb0250524818b931ec19ddd1c58a83b10e2cb0905912165bf05"
+      },
+      "october": {
+        "index": 109.19,
+        "inflation": 4.02,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Education services:None:None:None:None",
+        "source_record_sha256": "5e30f21c9f8cc755501317889aee22da375b19d10e9996f247b9197594d2f101"
+      },
+      "index_change_points": 0.13,
+      "inflation_change_percentage_points": 0.08
+    },
+    {
+      "division": "Food and beverages",
+      "september": {
+        "index": 111.77,
+        "inflation": 7.36,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Food and beverages:None:None:None:None",
+        "source_record_sha256": "274fb56b8624486bd9b5509a7ad1bf1c1f349d2b2de270a21e5f52c121a7ffe6"
+      },
+      "october": {
+        "index": 112.78,
+        "inflation": 8.51,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Food and beverages:None:None:None:None",
+        "source_record_sha256": "2d071a4101b453c31ae77eacc3b4abc98c749f7a9432b520201ad3470aa16311"
+      },
+      "index_change_points": 1.01,
+      "inflation_change_percentage_points": 1.15
+    },
+    {
+      "division": "Furnishings, household equipment and routine household maintenance",
+      "september": {
+        "index": 106.14,
+        "inflation": 3.11,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Furnishings, household equipment and routine household maintenance:None:None:None:None",
+        "source_record_sha256": "c0d731c7e4ad0ce22e477772c834f6aee5a64fb6c7579700fc8455d34436cd1a"
+      },
+      "october": {
+        "index": 106.72,
+        "inflation": 3.94,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Furnishings, household equipment and routine household maintenance:None:None:None:None",
+        "source_record_sha256": "44589679f10e0e3c8f12f37d487b4ea3ecd1e2d4bdd3d9e063b7a9453842762d"
+      },
+      "index_change_points": 0.58,
+      "inflation_change_percentage_points": 0.83
+    },
+    {
+      "division": "Health",
+      "september": {
+        "index": 105.3,
+        "inflation": 1.4,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Health:None:None:None:None",
+        "source_record_sha256": "7c7b8bac09135d48cca3460b3e6ec3a2a2d78c516848befc584e4cb89abbbb0c"
+      },
+      "october": {
+        "index": 105.67,
+        "inflation": 2.05,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Health:None:None:None:None",
+        "source_record_sha256": "0511e955d99fe4343ceba4537b8960bde7630ff4737f6347959a29d424345a23"
+      },
+      "index_change_points": 0.37,
+      "inflation_change_percentage_points": 0.65
+    },
+    {
+      "division": "Housing, water, electricity, gas and other fuels",
+      "september": {
+        "index": 104.41,
+        "inflation": 2.74,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Housing, water, electricity, gas and other fuels:None:None:None:None",
+        "source_record_sha256": "3c330d93cc88e091062d6cba74a18bf49b307b672ffd79b5d9bf8a61146c080c"
+      },
+      "october": {
+        "index": 104.67,
+        "inflation": 2.9,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Housing, water, electricity, gas and other fuels:None:None:None:None",
+        "source_record_sha256": "c1c7c76dcabd64fec873215838c6c212fd70a4cc1bb59614ff338baac32aef30"
+      },
+      "index_change_points": 0.26,
+      "inflation_change_percentage_points": 0.16
+    },
+    {
+      "division": "Information and communication",
+      "september": {
+        "index": 106.06,
+        "inflation": 2.44,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Information and communication:None:None:None:None",
+        "source_record_sha256": "b0589511464bd5338b1a96385278e49a7c6d045f2200fa029eb38b3d1980a874"
+      },
+      "october": {
+        "index": 106.53,
+        "inflation": 3.16,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Information and communication:None:None:None:None",
+        "source_record_sha256": "2cf7d74044db56b8cf9786a30cd3cf10c61563b2737f75e7bff6b48a52de134b"
+      },
+      "index_change_points": 0.47,
+      "inflation_change_percentage_points": 0.72
+    },
+    {
+      "division": "Paan, tobacco and intoxicants",
+      "september": {
+        "index": 108.72,
+        "inflation": 4.8,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Paan, tobacco and intoxicants:None:None:None:None",
+        "source_record_sha256": "b5c40a0520eb795347f409316fe0cc8d667b5ca6bc9a5492eae380cb84eb5311"
+      },
+      "october": {
+        "index": 108.95,
+        "inflation": 4.93,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Paan, tobacco and intoxicants:None:None:None:None",
+        "source_record_sha256": "e3ce7c480b8a47abc9d21b1f9e402fbf31861fc3adc910239a191ea7e77a35d5"
+      },
+      "index_change_points": 0.23,
+      "inflation_change_percentage_points": 0.13
+    },
+    {
+      "division": "Personal care, social protection and miscellaneous goods and services",
+      "september": {
+        "index": 125.35,
+        "inflation": 13.75,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Personal care, social protection and miscellaneous goods and services:None:None:None:None",
+        "source_record_sha256": "3b4e3f548b9c1c840f9b40bf0bf751ba43a839fff626b7d9ebc328c4dc657a41"
+      },
+      "october": {
+        "index": 124.5,
+        "inflation": 10.14,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Personal care, social protection and miscellaneous goods and services:None:None:None:None",
+        "source_record_sha256": "ef48ad6ff190170c82c924817298b735572a4ad26557b78edd0a51968d0d4c75"
+      },
+      "index_change_points": -0.85,
+      "inflation_change_percentage_points": -3.61
+    },
+    {
+      "division": "Recreation, sport and culture",
+      "september": {
+        "index": 105.5,
+        "inflation": 2.15,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Recreation, sport and culture:None:None:None:None",
+        "source_record_sha256": "a31d74b54b0581cc490f9bdc7018c06359462ba76bdcaab5aa2a8a9f3fd9e2ef"
+      },
+      "october": {
+        "index": 105.93,
+        "inflation": 2.52,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Recreation, sport and culture:None:None:None:None",
+        "source_record_sha256": "18cf026272a5621e044be9480986f3acab248b85a20341091b2bebc815a69ff3"
+      },
+      "index_change_points": 0.43,
+      "inflation_change_percentage_points": 0.37
+    },
+    {
+      "division": "Restaurants and accommodation services",
+      "september": {
+        "index": 114.79,
+        "inflation": 9.36,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Restaurants and accommodation services:None:None:None:None",
+        "source_record_sha256": "8d0c5183678861232dc94ade27320e4fb7240f7f15d6e51343988c2f69b5e544"
+      },
+      "october": {
+        "index": 115.68,
+        "inflation": 10.06,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Restaurants and accommodation services:None:None:None:None",
+        "source_record_sha256": "4eb8670b4fb74867104b47424e40137cfef96b2a0acdca2b7b5b1ae7bc812600"
+      },
+      "index_change_points": 0.89,
+      "inflation_change_percentage_points": 0.7
+    },
+    {
+      "division": "Transport",
+      "september": {
+        "index": 106.12,
+        "inflation": 5.01,
+        "observation_id": "cpi:2024:2026:September:All India:Combined:Transport:None:None:None:None",
+        "source_record_sha256": "7e3824302e9b603431fa0f21f8057af9b737cc5e7039605e5d22b5fdf66716dc"
+      },
+      "october": {
+        "index": 106.31,
+        "inflation": 5.84,
+        "observation_id": "cpi:2024:2026:October:All India:Combined:Transport:None:None:None:None",
+        "source_record_sha256": "131439067de9b4e45330f1349c84fc32a6ff816851f35dd1f62407c40493f6e2"
+      },
+      "index_change_points": 0.19,
+      "inflation_change_percentage_points": 0.83
+    }
+  ],
+  "interpretation_limits": [
+    "These are descriptive aggregate index and annual-inflation-rate changes, not weighted contributions to headline CPI.",
+    "Division index-point changes cannot be summed or ranked as contributions without official expenditure weights and a valid contribution method.",
+    "Co-movement does not establish causation. No independent crude-oil/fuel series or causal identification design is included.",
+    "The live CPI record schema omits release status; release_status remains unknown."
+  ],
+  "raw_page_files": [
+    {
+      "path": "data/raw/cpi_api_page_1_4b30359ae729.json",
+      "sha256": "4b30359ae72995c231b60430649d927631cc6aa744e6cd4a3d827c0e50e9fe51",
+      "bytes": 48575
+    },
+    {
+      "path": "data/raw/cpi_api_page_1_7b1b54be1e17.json",
+      "sha256": "7b1b54be1e17f07da3a83e0223c597165b28fc5e7fd0f6692f17917e6a590b32",
+      "bytes": 48379
+    },
+    {
+      "path": "data/raw/cpi_api_page_2_39cc9809d391.json",
+      "sha256": "39cc9809d39113418acf246cfb7fa8027598bdb9bb9443b27c5f0a7cef48408a",
+      "bytes": 50181
+    },
+    {
+      "path": "data/raw/cpi_api_page_2_66bff776f68d.json",
+      "sha256": "66bff776f68dd0c3977358ad41321eca239e4d26c64916e81ff497fd9544b2ef",
+      "bytes": 49981
+    },
+    {
+      "path": "data/raw/cpi_api_page_3_47c69e9c6126.json",
+      "sha256": "47c69e9c6126341d1d254ed3df172efcaf194c152fe3759b8ab4acb29e6c6a24",
+      "bytes": 53578
+    },
+    {
+      "path": "data/raw/cpi_api_page_3_6608315b287d.json",
+      "sha256": "6608315b287de930f6e229910e71bad49b56929598ddf0889a7f8e3b433f1d55",
+      "bytes": 53781
+    },
+    {
+      "path": "data/raw/cpi_api_page_4_c1613f21e826.json",
+      "sha256": "c1613f21e826047471b6473769975891603248e535a50df3247820281895b394",
+      "bytes": 51409
+    },
+    {
+      "path": "data/raw/cpi_api_page_4_d44196ce59aa.json",
+      "sha256": "d44196ce59aad956f02ec4218a36d456ca44a424a6f64e6e210bec2e0a05eb3e",
+      "bytes": 51218
+    },
+    {
+      "path": "data/raw/cpi_api_page_5_8f16243551f6.json",
+      "sha256": "8f16243551f605c8fb91cd45cede2aeb5bb29838b79c191b64ea97655f8f9461",
+      "bytes": 53649
+    },
+    {
+      "path": "data/raw/cpi_api_page_5_a6704efcb1ad.json",
+      "sha256": "a6704efcb1adfef04256b312be1ba3a5566d5dc7a3ad7541ba5d1a036ff02c8b",
+      "bytes": 53451
+    },
+    {
+      "path": "data/raw/cpi_api_page_6_09b752390ab6.json",
+      "sha256": "09b752390ab6f104bf32dfcf8f434049eeb9fc1c4ff63e8142bc7d4c48d3e646",
+      "bytes": 58728
+    },
+    {
+      "path": "data/raw/cpi_api_page_6_2ae9629c0a91.json",
+      "sha256": "2ae9629c0a91a447f977d4fbac9d643cdbfa433dbfe835922d9ce6a31e5cad46",
+      "bytes": 58527
+    },
+    {
+      "path": "data/raw/cpi_api_page_7_6ccb417a49c2.json",
+      "sha256": "6ccb417a49c289f75ca23b5e86c092e719eb85a1288a51ca61e7a8005cd20123",
+      "bytes": 40194
+    },
+    {
+      "path": "data/raw/cpi_api_page_7_d19599f5c54a.json",
+      "sha256": "d19599f5c54a5ea6b8e7922dc6e7dfe6fd60bf3fc0078cdf5824b7bb11f19ae1",
+      "bytes": 40058
+    }
+  ],
+  "query_started_at": "2026-12-07T04:04:44.939201+00:00",
+  "collection_run_status": "legacy_snapshot_without_fetch_run_id"
+}
