@@ -1,0 +1,52 @@
+{
+  "retrieved_at": "2026-12-23T14:43:23.656062+00:00",
+  "endpoint": "https://api.mospi.gov.in/api/cpi/getCPIData",
+  "query_name": "Q03_all_india_combined_transport_fuel_class_sep2025",
+  "params": {
+    "base_year": "2024",
+    "series": "Current",
+    "limit": 100,
+    "page": 1,
+    "Format": "JSON",
+    "year": "2025",
+    "month_code": "9",
+    "state_code": "1",
+    "sector_code": "3",
+    "division_code": "7",
+    "group_code": "23",
+    "class_code": "55",
+    "viz_req": "true"
+  },
+  "request_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&limit=100&page=1&Format=JSON&year=2025&month_code=9&state_code=1&sector_code=3&division_code=7&group_code=23&class_code=55&viz_req=true",
+  "response": {
+    "data": [
+      {
+        "base_year": "2024",
+        "month_code": 9,
+        "series": "Current",
+        "year": "2025",
+        "month": "September",
+        "state": "All India",
+        "sector": "Combined",
+        "division": "Transport",
+        "group": "Operation of personal transport equipment",
+        "class": "Fuels and lubricants for personal transport equipment",
+        "sub_class": null,
+        "item": null,
+        "code": "07.2.2",
+        "weight": "4.84548114416549",
+        "index": "99.90",
+        "inflation": null,
+        "imputation": null
+      }
+    ],
+    "meta_data": {
+      "page": 1,
+      "totalRecords": 1,
+      "totalPages": 1,
+      "recordPerPage": 100
+    },
+    "msg": "Data fetched successfully",
+    "statusCode": true
+  }
+}

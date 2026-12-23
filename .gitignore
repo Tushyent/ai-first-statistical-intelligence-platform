@@ -29,6 +29,8 @@ tests/
 skills/
 README.md
 WEB_DEMO_README.md
+!submission-package/
+!submission-package/**
 ARCHITECTURE_DECISIONS.md
 ASSIGNMENT_REQUIREMENTS.md
 EXISTING_SOLUTIONS.md
@@ -38,3 +40,8 @@ TECH_STACK_DECISIONS.md
 VERSION_COMPARISON.md
 requirements-lock.txt
 data/archive/
+# Pinned, checksum-verified V3 MoSPI acquisition is a runtime dependency of
+# the React/FastAPI release and must be included in Git-based Docker builds.
+!data/acquired/
+!data/acquired/mospi_cpi_benchmark_v3/
+!data/acquired/mospi_cpi_benchmark_v3/**

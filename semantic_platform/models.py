@@ -150,4 +150,5 @@ class AgentRun(BaseModel):
     decision: str = "answer"
     path_node_ids: list[str] = Field(default_factory=list)
     path_relationship_ids: list[str] = Field(default_factory=list)
+    benchmark_result: dict[str, Any] | None = None
 

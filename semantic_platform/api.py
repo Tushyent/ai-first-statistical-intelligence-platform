@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import time
+from uuid import uuid4
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from .evaluation import run_golden_evaluation, verify_benchmarks
 from .ontology import publish_ontology_update
 from .tools import ToolRegistry
 from .generic_dataset import DatasetPipeline, DatasetValidationError
+from .cpi_queries import CpiBenchmarkQueryEngine
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLISH_ENABLED = os.getenv("ENABLE_ONTOLOGY_PUBLISH", "false").strip().lower() in {"1", "true", "yes"}
@@ -24,6 +26,7 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(
 logger = logging.getLogger(__name__)
 registry = ToolRegistry(ROOT)
 agent = GraphTraversalAgent(registry)
+benchmark_query_engine = CpiBenchmarkQueryEngine(ROOT)
 generic_pipeline = DatasetPipeline(ROOT)
 _UPLOAD_CALLS: dict[str, list[float]] = {}
 MAX_MULTIPART_REQUEST_BYTES = 8 * 1024 * 1024 + 64 * 1024
@@ -147,10 +150,12 @@ def health() -> dict[str, Any]:
 async def ingest_dataset(request: Request, file: UploadFile = File(...), dataset_name: str | None = Form(default=None)) -> dict[str, Any]:
     """Create an isolated, review-required semantic candidate for a tabular upload."""
     filename = Path(file.filename or "upload.csv").name
+    request_id = uuid4().hex[:12]
+    caller = request.client.host if request.client else "unknown"
+    payload_size: int | None = None
     try:
         # Best-effort per-process upload cap for the unauthenticated review demo.
         # A production deployment should enforce a shared proxy-level rate limit.
-        caller = request.client.host if request.client else "unknown"
         now = time.monotonic()
         active = [stamp for stamp in _UPLOAD_CALLS.get(caller, []) if now - stamp < 60]
         if len(active) >= 5:
@@ -158,6 +163,7 @@ async def ingest_dataset(request: Request, file: UploadFile = File(...), dataset
         active.append(now)
         _UPLOAD_CALLS[caller] = active
         payload = await file.read(8 * 1024 * 1024 + 1)
+        payload_size = len(payload)
         if len(payload) > 8 * 1024 * 1024:
             raise HTTPException(status_code=413, detail="Dataset exceeds the 8 MiB upload limit.")
         return generic_pipeline.process(filename, payload, dataset_name, temporary=True)
@@ -166,8 +172,15 @@ async def ingest_dataset(request: Request, file: UploadFile = File(...), dataset
     except DatasetValidationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
-        logger.exception("Generic dataset ingestion failed")
-        raise HTTPException(status_code=500, detail="Dataset processing failed; inspect server logs for the correlation details.") from exc
+        logger.exception(
+            "Generic dataset ingestion failed request_id=%s caller=%s filename=%s payload_bytes=%s",
+            request_id, caller, filename, payload_size,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail=f"Dataset processing failed (reference {request_id}). Check the matching server log entry.",
+            headers={"X-Request-ID": request_id},
+        ) from exc
     finally:
         await file.close()
 
@@ -243,10 +256,22 @@ def sources() -> dict[str, Any]:
 @app.post("/api/agent/run")
 def run_agent(request: AgentQuestion) -> dict[str, Any]:
     try:
+        benchmark_result = benchmark_query_engine.answer(request.question)
+        if benchmark_result is not None:
+            return benchmark_result
         return agent.run(request.question).model_dump(mode="json")
     except Exception as exc:
         logger.exception("Agent run failed")
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/api/cpi/benchmark/evaluation")
+def cpi_benchmark_evaluation() -> dict[str, Any]:
+    try:
+        return benchmark_query_engine.evaluate()
+    except Exception as exc:
+        logger.exception("CPI benchmark evaluation failed")
+        raise HTTPException(status_code=500, detail="CPI benchmark evaluation could not be completed") from exc
 
 
 @app.get("/api/evaluation")
@@ -307,10 +332,19 @@ def proposal_publish(request: PublishProposalRequest) -> dict[str, Any]:
 _WEB_DIST = ROOT / "web-ui" / "dist"
 if (_WEB_DIST / "index.html").is_file():
     @app.get("/{ui_path:path}", include_in_schema=False)
-    def serve_react_app(ui_path: str):
+    def serve_react_app(ui_path: str, request: Request):
+        # Never let an unregistered API URL fall through to the SPA shell.
+        # A JSON client must receive a real 404 rather than HTTP 200 + HTML.
+        if ui_path == "api" or ui_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
         candidate = (_WEB_DIST / ui_path).resolve()
         if candidate.is_file() and _WEB_DIST.resolve() in candidate.parents:
             return FileResponse(candidate)
+        # A missing route requested as JSON is not a client-side navigation.
+        # Fail closed rather than returning index.html to fetch() consumers.
+        accept = request.headers.get("accept", "")
+        if "application/json" in accept.lower() or ui_path.startswith("api-"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
         if not Path(ui_path).suffix:
             return FileResponse(_WEB_DIST / "index.html")
         raise HTTPException(status_code=404, detail="Asset not found")

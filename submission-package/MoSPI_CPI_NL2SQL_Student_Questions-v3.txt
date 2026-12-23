@@ -1,0 +1,182 @@
+    STUDENT EVALUATION PACK • HYBRID NL2SQL + WEB
+
+
+   MoSPI CPI Q&A System Benchmark Questions
+   12 Categorical Evaluation Queries Testing Core SQL, Semantic Layer Mapping & External Web Synthesis
+   (Data through Oct 2026)
+
+
+
+
+  Instructions for Students: Use these 12 natural language questions to benchmark your Q&A
+  system. Questions Q1–Q9 and Q12 evaluate pure SQL generation and semantic layer translation
+  over MoSPI's CPI database ( cpi_data , covering observations through October 2026). Questions
+  Q10 and Q11 evaluate hybrid orchestration—requiring your agent to query cpi_data via SQL for
+  baseline metrics and simultaneously fetch external web context (state economic reviews, RBI
+  bulletins, or regional news) to explain real-world socioeconomic impact.
+
+
+
+1. Reference Table Schema ( cpi_data )
+
+ Column Name             Data Type        Description & Example Values
+
+  base_year              VARCHAR           CPI base year series identifier (e.g., '2024' , '2012' )
+
+  series                 VARCHAR           Series status (e.g., 'Current' , 'Back' )
+
+  year                   INT               Calendar year of observation (e.g., 2025 , 2026 )
+
+  month                  VARCHAR           Full month name (e.g., 'May' , 'July' , 'August' , 'September' ,
+                                            'October' )
+
+  state                  VARCHAR           State/UT name or national aggregate ( 'All India' , 'Kerala' ,
+                                            'Tamil Nadu' , etc.)
+
+  sector                 VARCHAR           Geographic market classification: 'Rural' , 'Urban' , or
+                                           'Combined'
+
+  division               VARCHAR           Top-level COICOP category or headline index ( 'CPI (General)' ,
+                                            'Food and beverages' , 'Fuel and light' , etc.)
+
+  group_name             VARCHAR           Sub-category under Division (e.g., 'Vegetables' , 'Pulses and
+                                           products' ); NULL at Division level
+
+  class_name             VARCHAR           Sub-category under Group; NULL at Division/Group roll-up levels
+
+  sub_class              VARCHAR           Sub-category under Class; NULL at higher roll-up levels
+
+  item                   VARCHAR           Granular consumption item; NULL at higher roll-up levels
+
+  code                   VARCHAR           Official MoSPI / COICOP classification code (e.g., '01' , '02' )
+
+  index_value            DECIMAL           Computed Consumer Price Index number (e.g., 189.40 )
+
+  inflation_pct          DECIMAL           Year-on-Year (YoY) percentage inflation rate (e.g., 5.48 )
+
+  imputation             VARCHAR           Data quality flag indicating imputed values ( NULL when observed
+                                           directly)
+
+
+
+
+MoSPI CPI Hybrid NL2SQL + Web Benchmark Suite (v3 - Data through Oct 2026)                              Page 1 of 3
+2. Evaluation Question Set (12 Queries across 6 Categories)
+
+Category A: Semantic Layer & Terminology Variations
+
+   Q1    Semantic Layer • Domain Synonyms
+
+  "What was headline retail inflation across villages nationwide in September 2026?"
+  Target Capability: Resolving domain synonyms ("headline retail inflation", "villages", "nationwide") to
+  canonical schema filters.
+
+
+
+   Q2    Semantic Layer • Colloquial Categories
+
+  "Show the year-over-year price surge for kitchen staples like veggies and pulses in
+  cities during August 2026."
+  Target Capability: Mapping informal terms ("price surge", "veggies", "cities") to exact COICOP Group names
+  and metrics.
+
+
+
+   Q3    Semantic Layer • Derived Exclusion Logic
+
+  "Calculate the core inflation rate (excluding food and fuel) at the national level for
+  September 2026."
+  Target Capability: Translating composite economic concepts ("core inflation") into exclusion logic across non-
+  food, non-fuel divisions.
+
+
+Category B: Geographic & Regional Breakdowns
+
+   Q4    Geography • Top-N Ranking
+
+  "Which top 5 States or Union Territories recorded the highest Combined CPI
+  (General) inflation rate in September 2026?"
+  Target Capability: Filtering out the national aggregate ( 'All India' ) when ranking individual States/UTs.
+
+
+
+   Q5    Geography • State vs. National Benchmark
+
+  "List all States where the Rural CPI Index for 'Food and beverages' exceeded the 'All
+  India' Rural index in August 2026."
+  Target Capability: Subquery or self-join comparing state rows against the national benchmark row.
+
+
+Category C: Sectoral Comparisons (Rural vs. Urban vs. Combined)
+
+   Q6    Sectoral • Cross-Sector Spread
+
+  "For each Division under the 2024 Base Year, what is the difference between Urban
+  and Rural inflation rates at the All-India level for September 2026?"
+  Target Capability: Conditional aggregation / pivoting across Sector values at the Division roll-up level.
+
+
+
+
+MoSPI CPI Hybrid NL2SQL + Web Benchmark Suite (v3 - Data through Oct 2026)                                  Page 2 of 3
+   Q7    Sectoral • Time-Series Filtering
+
+  "Show the monthly Combined CPI (General) index values for Tamil Nadu from
+  January through October 2026."
+  Target Capability: State + sector filtering with chronological month ordering across the first 10 months of
+  2026.
+
+
+Category D: COICOP Hierarchy Roll-ups
+
+   Q8    Hierarchy • Leaf-Level Item Filtering
+
+  "Which specific Items under the 'Food and beverages' Division had an inflation rate
+  above 10% in the Urban sector during July 2026?"
+  Target Capability: Identifying leaf-level rows ( item IS NOT NULL ) inside a multi-level flattened hierarchy.
+
+
+
+   Q9    Hierarchy • Distinct Child Counting
+
+  "How many distinct Sub Classes belong to each of the 12 Divisions in the Current
+  Series (Base Year 2024)?"
+  Target Capability: Grouping by parent division while counting non-null child sub_class entries.
+
+
+Category E: Hybrid External Web Synthesis & Regional Impact (New)
+
+   Q10     Hybrid SQL + Web • State Policy & Socioeconomic Impact
+
+  "How has fuel inflation and its socioeconomic impact in Kerala been trending over
+  the last 6 months (May to October 2026)?"
+  Target Capability: Extracting Kerala's 6-month 'Fuel and light' CPI trend from MoSPI SQL data, combined
+  with external web retrieval (Kerala State Planning Board, KSEB tariff revisions, transport/LPG updates) to explain
+  downstream household and commercial impact.
+
+
+
+   Q11     Hybrid SQL + Web • Supply Shock & Agricultural Causality
+
+  "How did vegetable and spice inflation trend in Tamil Nadu and Karnataka during Q3
+  2026 (July–September), and what regional weather or mandi supply factors drove
+  those movements?"
+  Target Capability: Querying MoSPI SQL sub-indices for vegetables/spices across both states and synthesizing
+  external agricultural/monsoon news or APMC mandi reports to explain price drivers.
+
+
+Category F: Data Quality & Metadata Flags
+
+   Q12     Metadata • Imputation & Code Lookup
+
+  "What was the Combined inflation rate for Division Code '01' ('Food and beverages')
+  versus Division Code '02' ('Paan, tobacco and intoxicants') across the first three
+  quarters (Q1–Q3) of 2026, and were any values flagged as imputed?"
+  Target Capability: Filtering by string classification codes ( '01' , '02' ), grouping Q1–Q3 2026 quarters, and
+  auditing the imputation metadata flag.
+
+
+
+
+MoSPI CPI Hybrid NL2SQL + Web Benchmark Suite (v3 - Data through Oct 2026)                                 Page 3 of 3
+

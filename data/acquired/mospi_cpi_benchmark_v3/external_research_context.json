@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "retrieved_at": "2026-12-23T00:00:00+05:30",
+  "scope_note": "Dated contextual evidence collected for the MoSPI CPI NL2SQL benchmark. These sources are context, not causal identification and not substitutes for CPI observations or matched mandi price/arrival records.",
+  "Q10": {
+    "summary": "Kerala's retail electricity tariff schedule issued by KSERC on 5 December 2024 remains effective through 31 March 2027, so the published schedule does not show a new general tariff revision during May–October 2026. IndianOil stated on 1 May 2026 that public-sector retail petrol, diesel and domestic LPG prices were unchanged, while bulk/commercial LPG prices were revised. RBI's October 2026 bulletin also reported unchanged retail petrol, diesel and domestic LPG prices in September and through 19 October, alongside a rise in the Indian basket crude price. A private retailer, Nayara Energy, was reported to have raised petrol and diesel prices at its Kerala outlets on 3 October; this should not be conflated with the public-sector RSP series used for CPI fuel compilation. Household energy costs, transport costs and commercial LPG costs can affect household budgets and business operating costs through different channels.",
+    "sources": [
+      {
+        "title": "KSERC retail electricity tariff schedule effective 05.12.2024 to 31.03.2027",
+        "publisher": "Kerala State Electricity Regulatory Commission",
+        "publication_date": "2024-12-05",
+        "url": "https://dev.erckerala.org/api/storage/orders/DHbrNDrCvxmdGffDdSjHklbBvcbgp7RRxXEdQPSl.pdf",
+        "claim": "The tariff schedule applies from 5 December 2024 through 31 March 2027.",
+        "limitation": "A tariff schedule's validity does not establish each household's bill impact or rule out other bill components."
+      },
+      {
+        "title": "Retail Prices of Petrol, Diesel and LPG Remain Unchanged Despite Global Price Rise",
+        "publisher": "Indian Oil Corporation Limited",
+        "publication_date": "2026-05-01",
+        "url": "https://www.iocl.com/NewsDetails/59420",
+        "claim": "IndianOil reported no change in public retail petrol, diesel and domestic LPG prices on 1 May 2026; bulk/commercial LPG was revised.",
+        "limitation": "A dated national price statement, not a monthly Kerala CPI observation."
+      },
+      {
+        "title": "RBI Bulletin – October 2026",
+        "publisher": "Reserve Bank of India",
+        "publication_date": "2026-10",
+        "url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24516",
+        "claim": "The bulletin reports retail petrol, diesel and domestic LPG prices unchanged in September and through 19 October 2026, while the Indian basket crude price rose to US$121.3 per barrel through 16 October.",
+        "limitation": "National context; it does not isolate Kerala households or identify a causal CPI pass-through."
+      },
+      {
+        "title": "Nayara Energy fuel price hike in Kerala",
+        "publisher": "Manorama News",
+        "publication_date": "2026-10-03",
+        "url": "https://www.manoramanews.com/business/economy/retail/2026/10/03/nayara-energy-fuel-price-hike-kerala-petrol-diesel-rates.html",
+        "claim": "The report says Nayara raised petrol by ₹5/litre and diesel by ₹3/litre at its Kerala outlets.",
+        "limitation": "Private-retailer pricing; CPI 2024 methodology describes petrol/diesel administrative prices from public-sector undertaking retail selling points, so this report is not direct evidence for the CPI fuel sample."
+      },
+      {
+        "title": "Expert Group Report on Comprehensive Updation of CPI – fuel price methodology",
+        "publisher": "MoSPI / National Statistics Office",
+        "publication_date": "2026-01",
+        "url": "https://www.mospi.gov.in/uploads/documents/documents/1770882257889-Expert_Group_Report_CPI.pdf",
+        "claim": "The CPI 2024 report describes administrative fuel-price data from PPAC and unbranded petrol/diesel prices at public-sector undertaking retail selling points.",
+        "limitation": "Methodology context; does not show Kerala monthly retail prices itself."
+      }
+    ]
+  },
+  "Q11": {
+    "summary": "Weather evidence indicates a meaningful supply-side risk during Q3 2026. TNAU reported Tamil Nadu southwest-monsoon rainfall of 254 mm against a 292 mm normal (13% deficit) as of 22 September. A Government of Karnataka drought assessment reported 437 mm against a 635 mm normal as of 21 August (31% deficit), with June rainfall 42% below normal and July 29% below normal; it described erratic rainfall and drought-affected Kharif taluks. Such rainfall deficits can affect irrigation, crop yields, arrivals and transport costs, but they do not prove the cause of a particular CPI sub-class movement. A matched daily AGMARKNET mandi price/arrival panel for the same commodities, districts and dates was not acquired in this run; therefore no mandi-price claim is made.",
+    "sources": [
+      {
+        "title": "District Level North East Monsoon Rainfall Forecast 2026",
+        "publisher": "Tamil Nadu Agricultural University",
+        "publication_date": "2026-09-22",
+        "url": "https://www.agritech.tnau.ac.in/tnaupressnotes/pdf/2026/District%20Level%20North%20East%20Monsoon%20Rainfall%20Forecast%202026%20-%20English.pdf",
+        "claim": "Tamil Nadu recorded 254 mm during the southwest monsoon against a normal 292 mm, a 13% deficit as of 22 September 2026; the forecast expected normal northeast-monsoon rainfall.",
+        "limitation": "State-level rainfall context; does not map rainfall to the exact CPI sub-class or market."
+      },
+      {
+        "title": "Government of Karnataka proceedings – declaration of drought affected taluks for Kharif 2026",
+        "publisher": "Government of Karnataka",
+        "publication_date": "2026-08",
+        "url": "https://cdn.s3waas.gov.in/s33621f1454cacf995530ea53652ddf8fb/uploads/2026/10/17915300667036.pdf",
+        "claim": "The state recorded 437 mm rainfall against a 635 mm normal as of 21 August 2026 (31% deficit); June was 42% deficient and July 29% deficient. The proceedings cite erratic southwest monsoon rainfall and drought assessment.",
+        "limitation": "Statewide/district drought assessment, not direct evidence of vegetable/spice market arrivals or CPI causality."
+      },
+      {
+        "title": "Notification for ground truthing for Kharif 2026 drought intensity assessment",
+        "publisher": "Karnataka State Disaster Management Authority",
+        "publication_date": "2026-08-14",
+        "url": "https://kla.kar.nic.in/council/Replies/unstarred/18082026/usq254%2818082026%29.pdf",
+        "claim": "The notification reports 411 mm rainfall against a 579 mm normal as of 13 August 2026, a 29% deficit across the state's meteorological regions.",
+        "limitation": "Interim assessment through August, not a full Q3 crop-market panel."
+      },
+      {
+        "title": "AGMARKNET agricultural market information portal",
+        "publisher": "Directorate of Marketing and Inspection, Government of India",
+        "publication_date": null,
+        "url": "https://agmarknet.gov.in/",
+        "claim": "The portal is the official discovery point for daily market prices and arrivals by commodity, market and date.",
+        "limitation": "No matched July–September 2026 Tamil Nadu/Karnataka vegetable and spice price/arrival extract is included in this acquisition."
+      }
+    ]
+  }
+}

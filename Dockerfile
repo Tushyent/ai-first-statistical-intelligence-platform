@@ -16,6 +16,13 @@ COPY ontology/cpi_ontology.json ./ontology/cpi_ontology.json
 COPY data/metadata ./data/metadata
 COPY data/processed ./data/processed
 COPY data/fixtures ./data/fixtures
+# Separate, content-addressed MoSPI acquisition for the 12-question NL2SQL
+# benchmark. This does not replace the canonical CPI snapshots or manifest.
+COPY data/acquired/mospi_cpi_benchmark_v3/observations.json ./data/acquired/mospi_cpi_benchmark_v3/observations.json
+COPY data/acquired/mospi_cpi_benchmark_v3/manifest.json ./data/acquired/mospi_cpi_benchmark_v3/manifest.json
+COPY data/acquired/mospi_cpi_benchmark_v3/metadata_item_catalogue.json ./data/acquired/mospi_cpi_benchmark_v3/metadata_item_catalogue.json
+COPY data/acquired/mospi_cpi_benchmark_v3/external_research_context.json ./data/acquired/mospi_cpi_benchmark_v3/external_research_context.json
+COPY data/acquired/mospi_cpi_benchmark_v3/pages ./data/acquired/mospi_cpi_benchmark_v3/pages
 # The pinned September/October comparison validates every preserved raw page
 # against source_manifest.json. Include the exact 14 pages referenced by that
 # comparison; without them the public comparison and G08 evaluation fail.
